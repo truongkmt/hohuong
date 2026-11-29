@@ -421,10 +421,10 @@
             <h3 class="text-sm font-bold text-ink">
               Google Apps Script Web App URL (tùy chọn)
             </h3>
-            <span id="gas-status-label" class="text-xs font-medium text-muted">Chưa cấu hình</span>
+            <span id="gas-status-label" class="text-xs font-medium text-forest">Đã cấu hình</span>
           </div>
           <p class="text-xs text-muted">
-            Nhập URL Web App để tự động gửi dữ liệu JSON sang Google Sheets khi đặt lịch.
+            Tự động gửi dữ liệu JSON sang Google Sheets khi đặt lịch. Bạn có thể xem hoặc tùy chỉnh URL nếu cần.
           </p>
           <input
             type="url"
@@ -480,6 +480,9 @@
         HISTORY: 'hh_lam_am_history_v1',
         GAS_URL: 'hh_lam_am_gas_url_v1',
       };
+
+      const DEFAULT_GAS_URL =
+        'https://script.google.com/macros/s/AKfycbxt-eTpBwwSWF5JKDemxInpQlmvoBfQL53quEBNaVJaKMXpNYFhd4KcItG-zWB0cieuGw/exec';
 
       const PACKAGES = {
         pkg1: {
@@ -575,16 +578,16 @@
           localStorage.setItem(KEYS.HISTORY, JSON.stringify(list));
         } catch (err) {
           console.error('Lỗi lưu lịch sử vào localStorage:', err);
-          showToast('Không thể lưu dữ liệu trên trình duyệt.', 'error');
-        }
-      }
-
-      // Read configured Google Apps Script Web App URL
+      // Read configured Google Apps Script Web App URL (defaults to pre-configured endpoint)
       function readGasUrl() {
         try {
-          return (localStorage.getItem(KEYS.GAS_URL) || '').trim();
+          const saved = localStorage.getItem(KEYS.GAS_URL);
+          if (saved === null) {
+            return DEFAULT_GAS_URL;
+          }
+          return saved.trim();
         } catch {
-          return '';
+          return DEFAULT_GAS_URL;
         }
       }
 
@@ -721,7 +724,7 @@
         });
       }
 
-      // Send JSON payload to optional Google Apps Script Web App URL
+      // Send JSON payload to Google Apps Script Web App URL with no-cors support
       async function postJsonToGas(url, payload) {
         if (!url) return { attempted: false, ok: false };
         try {
@@ -826,11 +829,12 @@
         // Optional Google Apps Script URL management
         const gasInput = document.getElementById('gas-url');
         const gasLabel = document.getElementById('gas-status-label');
-        const storedGasUrl = readGasUrl();
-        if (storedGasUrl) {
-          gasInput.value = storedGasUrl;
-          gasLabel.textContent = 'Đã lưu';
-        }
+        const activeGasUrl = readGasUrl();
+        gasInput.value = activeGasUrl;
+        gasLabel.textContent = activeGasUrl ? 'Đã cấu hình' : 'Chưa cấu hình';
+        gasLabel.className = activeGasUrl
+          ? 'text-xs font-semibold text-forest'
+          : 'text-xs font-medium text-muted';
 
         document.getElementById('btn-save-gas').addEventListener('click', () => {
           const val = (gasInput.value || '').trim();
@@ -841,7 +845,13 @@
           try {
             localStorage.setItem(KEYS.GAS_URL, val);
             gasLabel.textContent = val ? 'Đã lưu' : 'Chưa cấu hình';
-            showToast(val ? 'Đã lưu URL Google Apps Script.' : 'Đã xóa URL Google Apps Script.', 'success');
+            gasLabel.className = val
+              ? 'text-xs font-semibold text-forest'
+              : 'text-xs font-medium text-muted';
+            showToast(
+              val ? 'Đã lưu URL Google Apps Script.' : 'Đã xóa URL Google Apps Script.',
+              val ? 'success' : 'warn'
+            );
           } catch (err) {
             console.error(err);
             showToast('Không thể lưu URL.', 'error');
@@ -851,11 +861,12 @@
         document.getElementById('btn-clear-gas').addEventListener('click', () => {
           gasInput.value = '';
           try {
-            localStorage.removeItem(KEYS.GAS_URL);
+            localStorage.setItem(KEYS.GAS_URL, '');
           } catch (err) {
             console.error(err);
           }
           gasLabel.textContent = 'Chưa cấu hình';
+          gasLabel.className = 'text-xs font-medium text-muted';
           showToast('Đã xóa URL Google Apps Script.', 'warn');
         });
 
@@ -901,22 +912,39 @@
               createdAt: new Date().toISOString(),
             };
 
+            // Alias fields for convenient column mapping in Google Apps Script
+            const sheetPayload = {
+              ...record,
+              name: record.fullName,
+              packageName: record.packageTitle,
+              package: record.packageShort,
+              total: record.totalPrice,
+              date: record.bookingDate,
+              time: record.timeSlot,
+              note: record.notes,
+            };
+
             const currentList = readHistory();
             currentList.unshift(record);
             writeHistory(currentList);
             renderHistoryList();
 
             const gasUrl = readGasUrl();
-            let syncMsg = 'Đã lưu tạm thời trên trình duyệt.';
+            let syncMsg = 'Đã lưu tạm thời trên trình duyệt (chưa cấu hình Google Sheets).';
             if (gasUrl) {
-              const gasResult = await postJsonToGas(gasUrl, record);
-              syncMsg = gasResult.ok
-                ? 'Đã lưu trên trình duyệt và gửi JSON tới Google Apps Script.'
-                : 'Đã lưu trên trình duyệt (gửi tới Google Apps Script gặp lỗi).';
+              const gasResult = await postJsonToGas(gasUrl, sheetPayload);
+              if (gasResult.ok) {
+                syncMsg = 'Đã gửi dữ liệu đặt lịch tới Google Sheets và lưu trên trình duyệt.';
+                showToast(`Đã đặt lịch (${record.code}) và gửi sang Google Sheets.`, 'success');
+              } else {
+                syncMsg = 'Đã lưu trên trình duyệt (gửi tới Google Sheets gặp sự cố kết nối).';
+                showToast(`Đã lưu lịch (${record.code}), gửi Google Sheets gặp lỗi.`, 'warn');
+              }
+            } else {
+              showToast(`Đã tạo phiếu đặt lịch (${record.code}).`, 'success');
             }
 
             renderConfirmationSlip(record, syncMsg);
-            showToast(`Đã tạo phiếu đặt lịch (${record.code}).`, 'success');
 
             document.getElementById('full-name').value = '';
             document.getElementById('phone').value = '';
