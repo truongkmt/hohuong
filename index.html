@@ -4,1008 +4,791 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đặt Lịch Hơ Hương Làm Ấm Cơ Thể</title>
-  <!-- Tailwind CSS via CDN for responsive utility styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            forest: '#1F5A4F',
-            forestDark: '#16423A',
-            forestSoft: '#E9F3F0',
-            ivory: '#F8F7F4',
-            sand: '#EFECE6',
-            terracotta: '#B56322',
-            terracottaDark: '#924D17',
-            ink: '#1A2421',
-            muted: '#52635D',
-          },
-        },
-      },
-    };
-  </script>
   <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --accent: #2f6f4e;
+      --accent-hover: #24573d;
+      --accent-soft: #eaf4ee;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --warn: #93370d;
+      --warn-soft: #fffaeb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #F8F7F4;
-      color: #1A2421;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
     }
 
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
     }
 
-    .toast-enter {
-      animation: fadeSlideIn 0.2s ease-out forwards;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    /* Hide interactive controls when printing the booking slip */
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pkg-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      color: var(--text);
+    }
+
+    .pkg-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pkg-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pkg-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .pkg-price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .pkg-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd2d9;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(47, 111, 78, 0.25);
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-row input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--accent-soft);
+      border: 1px solid #b7dfc9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .total-label {
+      font-weight: 600;
+    }
+
+    .total-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #e4e7eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #d5dae0;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .alert-err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #fedf89;
+    }
+
+    .alert-ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #b7dfc9;
+    }
+
+    .slip {
+      border: 1.5px dashed var(--accent);
+      background: #fcfdfb;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 0;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 0.93rem;
+    }
+
+    .slip-row:last-child {
+      border-bottom: none;
+    }
+
+    .history-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .history-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
       .no-print {
         display: none !important;
       }
-      body {
-        background: #FFFFFF !important;
-        color: #1A2421 !important;
-      }
-      #slip-card {
-        border: 1px solid #CBD5E1 !important;
-        box-shadow: none !important;
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
       }
     }
   </style>
 </head>
-<body class="bg-ivory text-ink antialiased">
-
-  <!-- Non-blocking toast container (replaces alert/confirm) -->
-  <div
-    id="toast-container"
-    class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"
-    aria-live="polite"
-  ></div>
-
-  <!-- Page Header -->
-  <header class="bg-white border-b border-forest/15 no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
-      <h1 class="text-xl sm:text-2xl font-extrabold text-forest tracking-tight">
-        Đặt Lịch Hơ Hương Làm Ấm Cơ Thể
-      </h1>
-      <p class="text-xs sm:text-sm text-muted mt-0.5">
-        Chọn gói làm ấm thư giãn và điền thông tin hẹn lịch
-      </p>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Đặt Lịch Hơ Hương Làm Ấm Cơ Thể</h1>
+      <p class="subtitle">Chọn gói phù hợp, điền thông tin và xác nhận lịch hẹn.</p>
     </div>
-  </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-
-    <!-- Service Packages Section -->
-    <section aria-labelledby="packages-title" class="space-y-4">
-      <h2 id="packages-title" class="text-lg sm:text-xl font-bold text-ink">
-        Các gói dịch vụ
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Package 1: 50.000 VNĐ -->
-        <button
-          type="button"
-          data-pkg="pkg1"
-          class="pkg-card text-left rounded-2xl bg-white border-2 border-forest p-4 sm:p-5 transition flex flex-col justify-between cursor-pointer ring-2 ring-forest/15"
-        >
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forestSoft text-forest mb-2">
-              30 phút
-            </span>
-            <h3 class="text-sm sm:text-base font-bold text-ink">
-              Gói 1 — Làm ấm thư giãn 1 vùng cơ thể
-            </h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">
-              30 phút — Làm ấm thư giãn 1 vùng cơ thể
-            </p>
-          </div>
-          <p class="text-base sm:text-lg font-extrabold text-forest mt-4">
-            50.000 VNĐ / lượt
-          </p>
+    <form id="bookingForm" class="card no-print" novalidate>
+      <h2>1. Chọn gói dịch vụ</h2>
+      <div class="packages" id="packageCards">
+        <button type="button" class="pkg-btn active" data-pkg="Gói cơ bản" data-price="50000">
+          <div class="pkg-name">Gói cơ bản</div>
+          <div class="pkg-price">50.000 VNĐ</div>
+          <div class="pkg-desc">Hơ hương làm ấm cơ thể nhẹ nhàng</div>
         </button>
-
-        <!-- Package 2: 80.000 VNĐ -->
-        <button
-          type="button"
-          data-pkg="pkg2"
-          class="pkg-card text-left rounded-2xl bg-white border-2 border-forest/20 hover:border-forest p-4 sm:p-5 transition flex flex-col justify-between cursor-pointer"
-        >
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forestSoft text-forest mb-2">
-              45 phút
-            </span>
-            <h3 class="text-sm sm:text-base font-bold text-ink">
-              Gói 2 — Làm ấm thư giãn cổ vai gáy hoặc lưng
-            </h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">
-              45 phút — Làm ấm thư giãn cổ vai gáy hoặc lưng
-            </p>
-          </div>
-          <p class="text-base sm:text-lg font-extrabold text-forest mt-4">
-            80.000 VNĐ / lượt
-          </p>
+        <button type="button" class="pkg-btn" data-pkg="Gói tiêu chuẩn" data-price="80000">
+          <div class="pkg-name">Gói tiêu chuẩn</div>
+          <div class="pkg-price">80.000 VNĐ</div>
+          <div class="pkg-desc">Hơ hương làm ấm cơ thể toàn diện hơn</div>
         </button>
-
-        <!-- Package 3: 120.000 VNĐ -->
-        <button
-          type="button"
-          data-pkg="pkg3"
-          class="pkg-card text-left rounded-2xl bg-white border-2 border-forest/20 hover:border-forest p-4 sm:p-5 transition flex flex-col justify-between cursor-pointer"
-        >
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forestSoft text-forest mb-2">
-              60 phút
-            </span>
-            <h3 class="text-sm sm:text-base font-bold text-ink">
-              Gói 3 — Làm ấm thư giãn nhiều vùng
-            </h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">
-              60 phút — Làm ấm thư giãn nhiều vùng
-            </p>
-          </div>
-          <p class="text-base sm:text-lg font-extrabold text-forest mt-4">
-            120.000 VNĐ / lượt
-          </p>
-        </button>
-      </div>
-    </section>
-
-    <!-- Booking Form & Booking Slip Section -->
-    <section aria-labelledby="booking-title" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Form Column -->
-      <form
-        id="booking-form"
-        novalidate
-        class="lg:col-span-7 rounded-2xl bg-white border border-forest/15 p-5 sm:p-6 shadow-sm space-y-4 no-print"
-      >
-        <h2 id="booking-title" class="text-lg sm:text-xl font-bold text-ink">
-          Thông tin đặt lịch
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="full-name" class="block text-sm font-medium text-ink mb-1">
-              Họ tên <span class="text-red-600">*</span>
-            </label>
-            <input
-              type="text"
-              id="full-name"
-              name="fullName"
-              required
-              placeholder="Nhập họ và tên"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-            />
-            <p id="err-name" class="hidden text-xs text-red-600 mt-1"></p>
-          </div>
-
-          <div>
-            <label for="phone" class="block text-sm font-medium text-ink mb-1">
-              Số điện thoại <span class="text-red-600">*</span>
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              required
-              placeholder="0901 234 567"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-            />
-            <p id="err-phone" class="hidden text-xs text-red-600 mt-1"></p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="booking-date" class="block text-sm font-medium text-ink mb-1">
-              Ngày hẹn <span class="text-red-600">*</span>
-            </label>
-            <input
-              type="date"
-              id="booking-date"
-              name="bookingDate"
-              required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-            />
-            <p id="err-date" class="hidden text-xs text-red-600 mt-1"></p>
-          </div>
-
-          <div>
-            <label for="time-slot" class="block text-sm font-medium text-ink mb-1">
-              Khung giờ <span class="text-red-600">*</span>
-            </label>
-            <select
-              id="time-slot"
-              name="timeSlot"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-            >
-              <option value="07:30 - 08:30">07:30 - 08:30</option>
-              <option value="08:45 - 09:45">08:45 - 09:45</option>
-              <option value="10:00 - 11:00">10:00 - 11:00</option>
-              <option value="14:00 - 15:00" selected>14:00 - 15:00</option>
-              <option value="15:15 - 16:15">15:15 - 16:15</option>
-              <option value="16:30 - 17:30">16:30 - 17:30</option>
-              <option value="17:45 - 18:45">17:45 - 18:45</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="sm:col-span-2">
-            <label for="package-select" class="block text-sm font-medium text-ink mb-1">
-              Gói dịch vụ <span class="text-red-600">*</span>
-            </label>
-            <select
-              id="package-select"
-              name="packageKey"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-            >
-              <option value="pkg1" selected>Gói 1 — 50.000 VNĐ / lượt (30 phút)</option>
-              <option value="pkg2">Gói 2 — 80.000 VNĐ / lượt (45 phút)</option>
-              <option value="pkg3">Gói 3 — 120.000 VNĐ / lượt (60 phút)</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="quantity" class="block text-sm font-medium text-ink mb-1">
-              Số lượng <span class="text-red-600">*</span>
-            </label>
-            <input
-              type="number"
-              id="quantity"
-              name="quantity"
-              min="1"
-              max="20"
-              value="1"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-            />
-            <p id="err-qty" class="hidden text-xs text-red-600 mt-1"></p>
-          </div>
-        </div>
-
-        <div>
-          <label for="notes" class="block text-sm font-medium text-ink mb-1">
-            Ghi chú
-          </label>
-          <textarea
-            id="notes"
-            name="notes"
-            rows="2"
-            placeholder="Vùng cần làm ấm hoặc dặn dò thêm..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-ivory/60 text-sm text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-          ></textarea>
-        </div>
-
-        <!-- Safety Confirmation Checkbox -->
-        <div class="rounded-xl bg-forestSoft/75 border border-forest/20 p-3.5">
-          <label class="flex items-start gap-2.5 cursor-pointer">
-            <input
-              type="checkbox"
-              id="safety-checkbox"
-              name="safetyConfirmed"
-              class="mt-0.5 w-4 h-4 rounded border-forest text-forest focus:ring-forest shrink-0"
-            />
-            <span class="text-xs sm:text-sm text-ink leading-snug">
-              Tôi đồng ý lưu ý an toàn về nhiệt độ, thông gió phòng và sẽ báo ngay cho người thực hiện nếu thấy quá nóng. <span class="text-red-600">*</span>
-            </span>
-          </label>
-          <p id="err-safety" class="hidden text-xs text-red-600 mt-1.5 pl-6"></p>
-        </div>
-
-        <!-- Automatic Total Calculation Box -->
-        <div class="rounded-xl bg-sand p-4 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-xs text-muted">Tổng tiền dự kiến</p>
-            <p id="calc-breakdown" class="text-xs font-medium text-ink mt-0.5">
-              50.000 VNĐ × 1 lượt
-            </p>
-          </div>
-          <p id="calc-total" class="text-lg sm:text-xl font-extrabold text-forest">
-            50.000 VNĐ
-          </p>
-        </div>
-
-        <button
-          type="submit"
-          id="btn-submit-booking"
-          class="w-full py-3 px-5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base transition cursor-pointer"
-        >
-          Đặt lịch
-        </button>
-      </form>
-
-      <!-- Right Column: Instant Confirmation Slip & Optional Google Apps Script Config -->
-      <div class="lg:col-span-5 space-y-5">
-        <div
-          id="slip-card"
-          class="rounded-2xl bg-white border border-forest/15 p-5 sm:p-6 shadow-sm"
-        >
-          <div id="slip-placeholder" class="text-center py-6 space-y-1.5">
-            <p class="text-sm font-bold text-ink">Phiếu xác nhận đặt lịch</p>
-            <p class="text-xs text-muted">
-              Bấm nút <strong>Đặt lịch</strong> để tạo phiếu xác nhận, sao chép thông tin hoặc in phiếu.
-            </p>
-          </div>
-
-          <div id="slip-body" class="hidden space-y-4">
-            <div class="flex items-start justify-between gap-2 pb-3 border-b border-dashed border-gray-300">
-              <div>
-                <p class="text-xs font-semibold uppercase text-terracotta">Hơ Hương Làm Ấm Cơ Thể</p>
-                <h3 class="text-base sm:text-lg font-bold text-ink">Phiếu Xác Nhận Lịch Hẹn</h3>
-              </div>
-              <span id="slip-code" class="px-2.5 py-1 rounded-lg bg-forestSoft text-forest font-mono font-bold text-xs">
-                LH-0000
-              </span>
-            </div>
-
-            <dl class="space-y-2 text-xs sm:text-sm">
-              <div class="flex justify-between gap-2">
-                <dt class="text-muted">Họ tên:</dt>
-                <dd id="slip-name" class="font-semibold text-ink text-right"></dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt class="text-muted">Số điện thoại:</dt>
-                <dd id="slip-phone" class="font-semibold text-ink text-right"></dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt class="text-muted">Ngày hẹn:</dt>
-                <dd id="slip-date" class="font-semibold text-forest text-right"></dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt class="text-muted">Khung giờ:</dt>
-                <dd id="slip-slot" class="font-medium text-ink text-right"></dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt class="text-muted">Gói dịch vụ:</dt>
-                <dd id="slip-pkg" class="font-medium text-ink text-right"></dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt class="text-muted">Số lượng:</dt>
-                <dd id="slip-qty" class="font-medium text-ink text-right"></dd>
-              </div>
-              <div class="flex justify-between gap-2 pt-2 border-t border-sand">
-                <dt class="font-semibold text-ink">Tổng tiền:</dt>
-                <dd id="slip-total" class="font-extrabold text-base text-forest text-right"></dd>
-              </div>
-              <div id="slip-notes-wrap" class="pt-1">
-                <dt class="text-xs text-muted">Ghi chú:</dt>
-                <dd id="slip-notes" class="text-xs bg-ivory rounded-lg p-2 mt-0.5 text-ink"></dd>
-              </div>
-            </dl>
-
-            <p id="slip-sync-note" class="text-xs text-muted italic"></p>
-
-            <div class="flex gap-2.5 pt-1 no-print">
-              <button
-                type="button"
-                id="btn-copy-info"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-forestSoft hover:bg-forest hover:text-white text-forest font-semibold text-xs sm:text-sm transition cursor-pointer"
-              >
-                Sao chép thông tin
-              </button>
-              <button
-                type="button"
-                id="btn-print-slip"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-forest hover:bg-forestDark text-white font-semibold text-xs sm:text-sm transition cursor-pointer"
-              >
-                In phiếu
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Optional Google Apps Script Web App URL Configuration -->
-        <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm space-y-3 no-print">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-ink">
-              Google Apps Script Web App URL (tùy chọn)
-            </h3>
-            <span id="gas-status-label" class="text-xs font-medium text-forest">Đã cấu hình</span>
-          </div>
-          <p class="text-xs text-muted">
-            Tự động gửi dữ liệu JSON sang Google Sheets khi đặt lịch. Bạn có thể xem hoặc tùy chỉnh URL nếu cần.
-          </p>
-          <input
-            type="url"
-            id="gas-url"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-ivory/60 text-xs text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest"
-          />
-          <div class="flex gap-2">
-            <button
-              type="button"
-              id="btn-save-gas"
-              class="px-3.5 py-2 rounded-xl bg-forest hover:bg-forestDark text-white text-xs font-semibold transition cursor-pointer"
-            >
-              Lưu URL
-            </button>
-            <button
-              type="button"
-              id="btn-clear-gas"
-              class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-muted text-xs font-medium transition cursor-pointer"
-            >
-              Xóa URL
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Local Booking History Section -->
-    <section aria-labelledby="history-title" class="space-y-4 no-print">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h2 id="history-title" class="text-lg sm:text-xl font-bold text-ink">
-          Lịch sử đặt lịch (lưu trên trình duyệt)
-        </h2>
-        <button
-          type="button"
-          id="btn-clear-all-history"
-          class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs font-semibold transition self-start sm:self-auto cursor-pointer"
-        >
-          Xóa tất cả
+        <button type="button" class="pkg-btn" data-pkg="Gói kỹ" data-price="120000">
+          <div class="pkg-name">Gói kỹ</div>
+          <div class="pkg-price">120.000 VNĐ</div>
+          <div class="pkg-desc">Hơ hương làm ấm cơ thể thời gian dài hơn</div>
         </button>
       </div>
 
-      <div id="history-container" class="space-y-3"></div>
-    </section>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="field">
+          <label for="packageSelect">Gói đã chọn</label>
+          <select id="packageSelect" name="packageSelect">
+            <option value="Gói cơ bản|50000">Gói cơ bản — 50.000 VNĐ</option>
+            <option value="Gói tiêu chuẩn|80000">Gói tiêu chuẩn — 80.000 VNĐ</option>
+            <option value="Gói kỹ|120000">Gói kỹ — 120.000 VNĐ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quantityInput">Số lượng</label>
+          <input type="number" id="quantityInput" name="quantityInput" min="1" max="20" value="1" required />
+        </div>
+      </div>
 
-  </main>
+      <h2>2. Thông tin đặt lịch</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fullNameInput">Họ và tên *</label>
+          <input type="text" id="fullNameInput" name="fullNameInput" placeholder="Nhập họ và tên" required />
+        </div>
+        <div class="field">
+          <label for="phoneInput">Số điện thoại *</label>
+          <input type="tel" id="phoneInput" name="phoneInput" placeholder="Ví dụ: 0912345678" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="dateInput">Ngày hẹn *</label>
+          <input type="date" id="dateInput" name="dateInput" required />
+        </div>
+        <div class="field">
+          <label for="timeSlotSelect">Khung giờ *</label>
+          <select id="timeSlotSelect" name="timeSlotSelect" required>
+            <option value="">-- Chọn khung giờ --</option>
+            <option value="07:30 - 09:00">07:30 - 09:00</option>
+            <option value="09:00 - 10:30">09:00 - 10:30</option>
+            <option value="14:00 - 15:30">14:00 - 15:30</option>
+            <option value="15:30 - 17:00">15:30 - 17:00</option>
+            <option value="17:30 - 19:00">17:30 - 19:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="noteInput">Ghi chú thêm (không bắt buộc)</label>
+        <textarea id="noteInput" name="noteInput" placeholder="Ví dụ: cần chỗ thoáng khí, ưu tiên buổi chiều..."></textarea>
+      </div>
+
+      <label class="checkbox-row" for="safetyCheck">
+        <input type="checkbox" id="safetyCheck" required />
+        <span>Tôi đã đọc và đồng ý với lưu ý an toàn về nhiệt, hương khói và thông gió phòng khi thực hiện hơ hương làm ấm cơ thể.</span>
+      </label>
+
+      <div class="total-box">
+        <span class="total-label">Tổng tiền dự kiến:</span>
+        <span class="total-value" id="totalDisplay">50.000 VNĐ</span>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="submitBtn">Xác nhận đặt lịch</button>
+        <button type="button" class="btn-secondary" id="resetBtn">Xóa trắng form</button>
+      </div>
+
+      <div id="formFeedback"></div>
+    </form>
+
+    <div class="card" id="slipCard" style="display: none;">
+      <h2>Phiếu xác nhận đặt lịch</h2>
+      <div class="slip" id="slipContent"></div>
+      <div class="actions no-print" style="margin-top: 12px;">
+        <button type="button" class="btn-secondary" id="copySlipBtn">Sao chép nội dung</button>
+        <button type="button" class="btn-secondary" id="printSlipBtn">In phiếu</button>
+      </div>
+      <div id="copyFeedback"></div>
+    </div>
+
+    <div class="card no-print">
+      <div class="history-header">
+        <h2 style="margin: 0;">Lịch đã lưu trên máy</h2>
+        <button type="button" class="btn-danger btn-sm" id="clearAllBtn">Xóa tất cả lịch lưu</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="card no-print">
+      <h2>Kết nối Google Sheet (Google Apps Script)</h2>
+      <div class="field">
+        <label for="gasUrlInput">URL Web App Google Apps Script</label>
+        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-secondary btn-sm" id="saveGasUrlBtn">Lưu URL</button>
+        <button type="button" class="btn-secondary btn-sm" id="resetGasUrlBtn">Dùng URL mặc định</button>
+      </div>
+      <div id="gasUrlStatus"></div>
+    </div>
+  </div>
 
   <script>
-    (function () {
-      'use strict';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxt-eTpBwwSWF5JKDemxInpQlmvoBfQL53quEBNaVJaKMXpNYFhd4KcItG-zWB0cieuGw/exec';
+    const STORAGE_BOOKINGS_KEY = 'ho_huong_bookings_v1';
+    const STORAGE_GAS_URL_KEY = 'ho_huong_gas_url_v1';
 
-      const KEYS = {
-        HISTORY: 'hh_lam_am_history_v1',
-        GAS_URL: 'hh_lam_am_gas_url_v1',
+    const form = document.getElementById('bookingForm');
+    const packageCards = Array.from(document.querySelectorAll('.pkg-btn'));
+    const packageSelect = document.getElementById('packageSelect');
+    const quantityInput = document.getElementById('quantityInput');
+    const fullNameInput = document.getElementById('fullNameInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const dateInput = document.getElementById('dateInput');
+    const timeSlotSelect = document.getElementById('timeSlotSelect');
+    const noteInput = document.getElementById('noteInput');
+    const safetyCheck = document.getElementById('safetyCheck');
+    const totalDisplay = document.getElementById('totalDisplay');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const formFeedback = document.getElementById('formFeedback');
+
+    const slipCard = document.getElementById('slipCard');
+    const slipContent = document.getElementById('slipContent');
+    const copySlipBtn = document.getElementById('copySlipBtn');
+    const printSlipBtn = document.getElementById('printSlipBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    const historyList = document.getElementById('historyList');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+
+    const gasUrlInput = document.getElementById('gasUrlInput');
+    const saveGasUrlBtn = document.getElementById('saveGasUrlBtn');
+    const resetGasUrlBtn = document.getElementById('resetGasUrlBtn');
+    const gasUrlStatus = document.getElementById('gasUrlStatus');
+
+    let latestSlipText = '';
+
+    function formatVND(amount) {
+      const num = Number(amount) || 0;
+      return num.toLocaleString('vi-VN') + ' VNĐ';
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSelectedPackage() {
+      const parts = packageSelect.value.split('|');
+      return {
+        name: parts[0] || 'Gói cơ bản',
+        price: Number(parts[1]) || 50000
       };
+    }
 
-      const DEFAULT_GAS_URL =
-        'https://script.google.com/macros/s/AKfycby4oNP5UaHwdjijuUCtiuQP40A5S6aIwBG9xT1FAk_5WWD0-zI-bOBBNfoniqSqQPIAaQ/exec';
+    function getQuantity() {
+      const q = parseInt(quantityInput.value, 10);
+      return Number.isFinite(q) && q >= 1 ? q : 1;
+    }
 
-      const PACKAGES = {
-        pkg1: {
-          key: 'pkg1',
-          title: 'Gói 1 — Làm ấm thư giãn 1 vùng cơ thể (30 phút)',
-          shortLabel: 'Gói 1 (30 phút)',
-          price: 50000,
-        },
-        pkg2: {
-          key: 'pkg2',
-          title: 'Gói 2 — Làm ấm thư giãn cổ vai gáy hoặc lưng (45 phút)',
-          shortLabel: 'Gói 2 (45 phút)',
-          price: 80000,
-        },
-        pkg3: {
-          key: 'pkg3',
-          title: 'Gói 3 — Làm ấm thư giãn nhiều vùng (60 phút)',
-          shortLabel: 'Gói 3 (60 phút)',
-          price: 120000,
-        },
-      };
+    function updateTotal() {
+      const pkg = getSelectedPackage();
+      const qty = getQuantity();
+      totalDisplay.textContent = formatVND(pkg.price * qty);
+    }
 
-      // Format currency in Vietnamese Dong (vi-VN)
-      function formatVND(value) {
-        return (Number(value) || 0).toLocaleString('vi-VN') + ' VNĐ';
-      }
-
-      // Format ISO date (YYYY-MM-DD) to vi-VN (DD/MM/YYYY)
-      function formatDateVN(isoDate) {
-        if (!isoDate) return '';
-        const parts = isoDate.split('-');
-        if (parts.length !== 3) return isoDate;
-        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        if (Number.isNaN(dateObj.getTime())) return isoDate;
-        return dateObj.toLocaleDateString('vi-VN', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-        });
-      }
-
-      // Escape special HTML characters to prevent XSS in dynamic markup
-      function escapeHTML(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      // Display non-blocking toast notifications
-      function showToast(message, tone) {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-
-        const toast = document.createElement('div');
-        const toneClass =
-          tone === 'error'
-            ? 'bg-red-700 text-white'
-            : tone === 'warn'
-            ? 'bg-terracotta text-white'
-            : 'bg-forest text-white';
-
-        toast.className = `toast-enter pointer-events-auto rounded-xl px-4 py-3 shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 ${toneClass}`;
-        toast.innerHTML = `
-          <span>${escapeHTML(message)}</span>
-          <button type="button" aria-label="Đóng thông báo" class="font-bold opacity-80 hover:opacity-100 cursor-pointer">✕</button>
-        `;
-        toast.querySelector('button').addEventListener('click', () => toast.remove());
-        container.appendChild(toast);
-
-        setTimeout(() => {
-          toast.remove();
-        }, 3600);
-      }
-
-      // Read booking history safely from localStorage
-      function readHistory() {
-        try {
-          const raw = localStorage.getItem(KEYS.HISTORY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          console.error('Lỗi đọc lịch sử từ localStorage:', err);
-          return [];
-        }
-      }
-
-      // Save booking history safely to localStorage
-      function writeHistory(list) {
-        try {
-          localStorage.setItem(KEYS.HISTORY, JSON.stringify(list));
-        } catch (err) {
-          console.error('Lỗi lưu lịch sử vào localStorage:', err);
-      // Read configured Google Apps Script Web App URL (defaults to pre-configured endpoint)
-      function readGasUrl() {
-        try {
-          const saved = localStorage.getItem(KEYS.GAS_URL);
-          if (saved === null) {
-            return DEFAULT_GAS_URL;
-          }
-          return saved.trim();
-        } catch {
-          return DEFAULT_GAS_URL;
-        }
-      }
-
-      // Recalculate and update total price display and selected card highlight
-      function updateTotalDisplay() {
-        const selectEl = document.getElementById('package-select');
-        const qtyEl = document.getElementById('quantity');
-        const breakdownEl = document.getElementById('calc-breakdown');
-        const totalEl = document.getElementById('calc-total');
-
-        const pkg = PACKAGES[selectEl.value] || PACKAGES.pkg1;
-
-        document.querySelectorAll('.pkg-card').forEach((card) => {
-          const isSelected = card.dataset.pkg === pkg.key;
-          card.classList.toggle('border-forest', isSelected);
-          card.classList.toggle('ring-2', isSelected);
-          card.classList.toggle('ring-forest/15', isSelected);
-          card.classList.toggle('bg-forestSoft/25', isSelected);
-          card.classList.toggle('border-forest/20', !isSelected);
-        });
-
-        let qty = parseInt(qtyEl.value, 10);
-        if (Number.isNaN(qty) || qty < 1) qty = 1;
-        if (qty > 20) qty = 20;
-
-        const total = pkg.price * qty;
-        breakdownEl.textContent = `${formatVND(pkg.price)} × ${qty} lượt`;
-        totalEl.textContent = formatVND(total);
-      }
-
-      // Render booking confirmation slip
-      function renderConfirmationSlip(item, syncText) {
-        document.getElementById('slip-placeholder').classList.add('hidden');
-        const bodyEl = document.getElementById('slip-body');
-        bodyEl.classList.remove('hidden');
-
-        document.getElementById('slip-code').textContent = item.code;
-        document.getElementById('slip-name').textContent = item.fullName;
-        document.getElementById('slip-phone').textContent = item.phone;
-        document.getElementById('slip-date').textContent = formatDateVN(item.bookingDate);
-        document.getElementById('slip-slot').textContent = item.timeSlot;
-        document.getElementById('slip-pkg').textContent = item.packageTitle;
-        document.getElementById('slip-qty').textContent = `${item.quantity} lượt`;
-        document.getElementById('slip-total').textContent = formatVND(item.totalPrice);
-
-        const notesWrap = document.getElementById('slip-notes-wrap');
-        if (item.notes) {
-          notesWrap.classList.remove('hidden');
-          document.getElementById('slip-notes').textContent = item.notes;
-        } else {
-          notesWrap.classList.add('hidden');
-        }
-
-        document.getElementById('slip-sync-note').textContent =
-          syncText || 'Đã lưu trên trình duyệt.';
-
-        bodyEl.dataset.copyPayload = [
-          'ĐẶT LỊCH HƠ HƯƠNG LÀM ẤM CƠ THỂ',
-          `Mã lịch: ${item.code}`,
-          `Họ tên: ${item.fullName}`,
-          `Số điện thoại: ${item.phone}`,
-          `Ngày hẹn: ${formatDateVN(item.bookingDate)}`,
-          `Khung giờ: ${item.timeSlot}`,
-          `Gói dịch vụ: ${item.packageTitle}`,
-          `Số lượng: ${item.quantity}`,
-          `Tổng tiền: ${formatVND(item.totalPrice)}`,
-          item.notes ? `Ghi chú: ${item.notes}` : '',
-        ]
-          .filter(Boolean)
-          .join('\n');
-      }
-
-      // Render booking history items from localStorage
-      function renderHistoryList() {
-        const container = document.getElementById('history-container');
-        if (!container) return;
-
-        const items = readHistory();
-        if (items.length === 0) {
-          container.innerHTML = `
-            <div class="rounded-2xl bg-white border border-forest/15 p-5 text-center text-xs sm:text-sm text-muted">
-              Chưa có lịch đặt nào được lưu trên trình duyệt.
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = items
-          .map(
-            (item) => `
-            <div class="rounded-2xl bg-white border border-forest/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-forestSoft text-forest font-mono font-bold text-xs">
-                    ${escapeHTML(item.code)}
-                  </span>
-                  <span class="font-bold text-sm text-ink">${escapeHTML(item.fullName)}</span>
-                  <span class="text-xs text-muted">• ${escapeHTML(item.phone)}</span>
-                </div>
-                <p class="text-xs sm:text-sm text-muted">
-                  <strong class="text-ink">${escapeHTML(formatDateVN(item.bookingDate))}</strong> (${escapeHTML(item.timeSlot)}) —
-                  <span class="text-forest font-semibold">${escapeHTML(item.packageShort)}</span> × ${escapeHTML(item.quantity)}
-                </p>
-                ${
-                  item.notes
-                    ? `<p class="text-xs text-muted truncate">Ghi chú: ${escapeHTML(item.notes)}</p>`
-                    : ''
-                }
-              </div>
-
-              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-sand">
-                <span class="font-extrabold text-sm text-forest">${formatVND(item.totalPrice)}</span>
-                <button
-                  type="button"
-                  data-remove-id="${escapeHTML(item.id)}"
-                  class="btn-remove-booking px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition cursor-pointer"
-                >
-                  Xóa
-                </button>
-              </div>
-            </div>
-          `
-          )
-          .join('');
-
-        container.querySelectorAll('.btn-remove-booking').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.dataset.removeId;
-            const remaining = readHistory().filter((entry) => entry.id !== targetId);
-            writeHistory(remaining);
-            renderHistoryList();
-            showToast('Đã xóa lịch đặt.', 'warn');
-          });
-        });
-      }
-
-      // Send JSON payload to Google Apps Script Web App URL with no-cors support
-      async function postJsonToGas(url, payload) {
-        if (!url) return { attempted: false, ok: false };
-        try {
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload),
-          });
-          return { attempted: true, ok: true };
-        } catch (err) {
-          console.error('Lỗi gửi dữ liệu tới Google Apps Script:', err);
-          return { attempted: true, ok: false };
-        }
-      }
-
-      // Validate form fields and show inline error messages
-      function validateBookingForm() {
-        let valid = true;
-
-        const nameEl = document.getElementById('full-name');
-        const phoneEl = document.getElementById('phone');
-        const dateEl = document.getElementById('booking-date');
-        const qtyEl = document.getElementById('quantity');
-        const safetyEl = document.getElementById('safety-checkbox');
-
-        const errName = document.getElementById('err-name');
-        const errPhone = document.getElementById('err-phone');
-        const errDate = document.getElementById('err-date');
-        const errQty = document.getElementById('err-qty');
-        const errSafety = document.getElementById('err-safety');
-
-        [errName, errPhone, errDate, errQty, errSafety].forEach((el) => {
-          el.textContent = '';
-          el.classList.add('hidden');
-        });
-
-        if ((nameEl.value || '').trim().length < 2) {
-          errName.textContent = 'Vui lòng nhập họ tên.';
-          errName.classList.remove('hidden');
-          valid = false;
-        }
-
-        const digits = (phoneEl.value || '').replace(/\D/g, '');
-        if (digits.length < 9 || digits.length > 12) {
-          errPhone.textContent = 'Vui lòng nhập số điện thoại hợp lệ (9–12 chữ số).';
-          errPhone.classList.remove('hidden');
-          valid = false;
-        }
-
-        if (!(dateEl.value || '').trim()) {
-          errDate.textContent = 'Vui lòng chọn ngày hẹn.';
-          errDate.classList.remove('hidden');
-          valid = false;
-        }
-
-        const qty = parseInt(qtyEl.value, 10);
-        if (Number.isNaN(qty) || qty < 1 || qty > 20) {
-          errQty.textContent = 'Số lượng từ 1 đến 20.';
-          errQty.classList.remove('hidden');
-          valid = false;
-        }
-
-        if (!safetyEl.checked) {
-          errSafety.textContent = 'Vui lòng tích chọn đồng ý lưu ý an toàn trước khi đặt lịch.';
-          errSafety.classList.remove('hidden');
-          valid = false;
-        }
-
-        return valid;
-      }
-
-      document.addEventListener('DOMContentLoaded', () => {
-        // Set default booking date to today
-        const dateInput = document.getElementById('booking-date');
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
-        const todayStr = `${yyyy}-${mm}-${dd}`;
-        if (dateInput) {
-          dateInput.min = todayStr;
-          dateInput.value = todayStr;
-        }
-
-        // Package card clicks synchronize with dropdown and total calculation
-        document.querySelectorAll('.pkg-card').forEach((card) => {
-          card.addEventListener('click', () => {
-            const key = card.dataset.pkg;
-            const selectEl = document.getElementById('package-select');
-            if (selectEl && PACKAGES[key]) {
-              selectEl.value = key;
-              updateTotalDisplay();
-            }
-          });
-        });
-
-        document.getElementById('package-select').addEventListener('change', updateTotalDisplay);
-        document.getElementById('quantity').addEventListener('input', updateTotalDisplay);
-        updateTotalDisplay();
-
-        // Optional Google Apps Script URL management
-        const gasInput = document.getElementById('gas-url');
-        const gasLabel = document.getElementById('gas-status-label');
-        const activeGasUrl = readGasUrl();
-        gasInput.value = activeGasUrl;
-        gasLabel.textContent = activeGasUrl ? 'Đã cấu hình' : 'Chưa cấu hình';
-        gasLabel.className = activeGasUrl
-          ? 'text-xs font-semibold text-forest'
-          : 'text-xs font-medium text-muted';
-
-        document.getElementById('btn-save-gas').addEventListener('click', () => {
-          const val = (gasInput.value || '').trim();
-          if (val && !/^https?:\/\//i.test(val)) {
-            showToast('URL phải bắt đầu bằng http:// hoặc https://.', 'error');
-            return;
-          }
-          try {
-            localStorage.setItem(KEYS.GAS_URL, val);
-            gasLabel.textContent = val ? 'Đã lưu' : 'Chưa cấu hình';
-            gasLabel.className = val
-              ? 'text-xs font-semibold text-forest'
-              : 'text-xs font-medium text-muted';
-            showToast(
-              val ? 'Đã lưu URL Google Apps Script.' : 'Đã xóa URL Google Apps Script.',
-              val ? 'success' : 'warn'
-            );
-          } catch (err) {
-            console.error(err);
-            showToast('Không thể lưu URL.', 'error');
-          }
-        });
-
-        document.getElementById('btn-clear-gas').addEventListener('click', () => {
-          gasInput.value = '';
-          try {
-            localStorage.setItem(KEYS.GAS_URL, '');
-          } catch (err) {
-            console.error(err);
-          }
-          gasLabel.textContent = 'Chưa cấu hình';
-          gasLabel.className = 'text-xs font-medium text-muted';
-          showToast('Đã xóa URL Google Apps Script.', 'warn');
-        });
-
-        // Handle booking form submission
-        const form = document.getElementById('booking-form');
-        form.addEventListener('submit', async (event) => {
-          event.preventDefault();
-
-          if (!validateBookingForm()) {
-            showToast('Vui lòng kiểm tra lại thông tin đặt lịch.', 'error');
-            return;
-          }
-
-          const submitBtn = document.getElementById('btn-submit-booking');
-          submitBtn.disabled = true;
-          submitBtn.classList.add('opacity-70');
-
-          try {
-            const pkg = PACKAGES[document.getElementById('package-select').value] || PACKAGES.pkg1;
-            let qty = parseInt(document.getElementById('quantity').value, 10);
-            if (Number.isNaN(qty) || qty < 1) qty = 1;
-            if (qty > 20) qty = 20;
-
-            const totalPrice = pkg.price * qty;
-            const randDigits = Math.floor(1000 + Math.random() * 9000);
-
-            const record = {
-              id: 'lh_' + Date.now() + '_' + randDigits,
-              code: 'LH-' + randDigits,
-              service: 'Đặt Lịch Hơ Hương Làm Ấm Cơ Thể',
-              fullName: document.getElementById('full-name').value.trim(),
-              phone: document.getElementById('phone').value.trim(),
-              bookingDate: document.getElementById('booking-date').value,
-              timeSlot: document.getElementById('time-slot').value,
-              packageKey: pkg.key,
-              packageTitle: pkg.title,
-              packageShort: pkg.shortLabel,
-              unitPrice: pkg.price,
-              quantity: qty,
-              totalPrice: totalPrice,
-              safetyConfirmed: true,
-              notes: document.getElementById('notes').value.trim(),
-              createdAt: new Date().toISOString(),
-            };
-
-            // Alias fields for convenient column mapping in Google Apps Script
-            const sheetPayload = {
-              ...record,
-              name: record.fullName,
-              packageName: record.packageTitle,
-              package: record.packageShort,
-              total: record.totalPrice,
-              date: record.bookingDate,
-              time: record.timeSlot,
-              note: record.notes,
-            };
-
-            const currentList = readHistory();
-            currentList.unshift(record);
-            writeHistory(currentList);
-            renderHistoryList();
-
-            const gasUrl = readGasUrl();
-            let syncMsg = 'Đã lưu tạm thời trên trình duyệt (chưa cấu hình Google Sheets).';
-            if (gasUrl) {
-              const gasResult = await postJsonToGas(gasUrl, sheetPayload);
-              if (gasResult.ok) {
-                syncMsg = 'Đã gửi dữ liệu đặt lịch tới Google Sheets và lưu trên trình duyệt.';
-                showToast(`Đã đặt lịch (${record.code}) và gửi sang Google Sheets.`, 'success');
-              } else {
-                syncMsg = 'Đã lưu trên trình duyệt (gửi tới Google Sheets gặp sự cố kết nối).';
-                showToast(`Đã lưu lịch (${record.code}), gửi Google Sheets gặp lỗi.`, 'warn');
-              }
-            } else {
-              showToast(`Đã tạo phiếu đặt lịch (${record.code}).`, 'success');
-            }
-
-            renderConfirmationSlip(record, syncMsg);
-
-            document.getElementById('full-name').value = '';
-            document.getElementById('phone').value = '';
-            document.getElementById('notes').value = '';
-            document.getElementById('safety-checkbox').checked = false;
-            updateTotalDisplay();
-          } catch (err) {
-            console.error('Lỗi khi tạo lịch đặt:', err);
-            showToast('Có lỗi xảy ra khi đặt lịch.', 'error');
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-70');
-          }
-        });
-
-        // Copy booking confirmation text using execCommand fallback
-        document.getElementById('btn-copy-info').addEventListener('click', () => {
-          const text = document.getElementById('slip-body')?.dataset?.copyPayload || '';
-          if (!text) return;
-
-          const helper = document.createElement('textarea');
-          helper.value = text;
-          helper.style.position = 'fixed';
-          helper.style.opacity = '0';
-          document.body.appendChild(helper);
-          helper.select();
-
-          try {
-            const copied = document.execCommand('copy');
-            if (copied) {
-              showToast('Đã sao chép thông tin lịch hẹn.', 'success');
-            } else {
-              showToast('Không thể sao chép tự động.', 'warn');
-            }
-          } catch (err) {
-            console.error(err);
-            showToast('Lỗi khi sao chép thông tin.', 'error');
-          } finally {
-            document.body.removeChild(helper);
-          }
-        });
-
-        // Print confirmation slip
-        document.getElementById('btn-print-slip').addEventListener('click', () => {
-          window.print();
-        });
-
-        // Clear all history items
-        document.getElementById('btn-clear-all-history').addEventListener('click', () => {
-          if (readHistory().length === 0) {
-            showToast('Danh sách lịch sử đang trống.', 'warn');
-            return;
-          }
-          writeHistory([]);
-          renderHistoryList();
-          showToast('Đã xóa toàn bộ lịch sử đặt lịch.', 'warn');
-        });
-
-        renderHistoryList();
+    function syncPackageUI() {
+      const currentVal = packageSelect.value;
+      packageCards.forEach((btn) => {
+        const btnVal = `${btn.dataset.pkg}|${btn.dataset.price}`;
+        btn.classList.toggle('active', btnVal === currentVal);
       });
-    })();
+      updateTotal();
+    }
+
+    function getGasUrl() {
+      const saved = localStorage.getItem(STORAGE_GAS_URL_KEY);
+      if (saved !== null) {
+        return saved.trim();
+      }
+      return DEFAULT_GAS_URL;
+    }
+
+    function loadGasUrlInput() {
+      gasUrlInput.value = getGasUrl();
+    }
+
+    function loadBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_BOOKINGS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(list));
+    }
+
+    function renderSlip(booking, sheetStatusMsg) {
+      slipCard.style.display = 'block';
+      slipContent.innerHTML = `
+        <div class="slip-row"><strong>Mã lịch:</strong><span>${escapeHTML(booking.id)}</span></div>
+        <div class="slip-row"><strong>Họ và tên:</strong><span>${escapeHTML(booking.fullName)}</span></div>
+        <div class="slip-row"><strong>Số điện thoại:</strong><span>${escapeHTML(booking.phone)}</span></div>
+        <div class="slip-row"><strong>Gói dịch vụ:</strong><span>${escapeHTML(booking.packageName)} (${escapeHTML(formatVND(booking.unitPrice))})</span></div>
+        <div class="slip-row"><strong>Số lượng:</strong><span>${escapeHTML(booking.quantity)}</span></div>
+        <div class="slip-row"><strong>Thành tiền:</strong><span><strong>${escapeHTML(formatVND(booking.totalPrice))}</strong></span></div>
+        <div class="slip-row"><strong>Ngày &amp; khung giờ:</strong><span>${escapeHTML(booking.date)} • ${escapeHTML(booking.timeSlot)}</span></div>
+        <div class="slip-row"><strong>Ghi chú:</strong><span>${escapeHTML(booking.note || 'Không có')}</span></div>
+        <div class="slip-row"><strong>Trạng thái gửi Sheet:</strong><span>${escapeHTML(sheetStatusMsg)}</span></div>
+      `;
+
+      latestSlipText = [
+        'ĐẶT LỊCH HƠ HƯƠNG LÀM ẤM CƠ THỂ',
+        `Mã lịch: ${booking.id}`,
+        `Họ và tên: ${booking.fullName}`,
+        `Số điện thoại: ${booking.phone}`,
+        `Gói dịch vụ: ${booking.packageName} (${formatVND(booking.unitPrice)})`,
+        `Số lượng: ${booking.quantity}`,
+        `Thành tiền: ${formatVND(booking.totalPrice)}`,
+        `Ngày & khung giờ: ${booking.date} • ${booking.timeSlot}`,
+        `Ghi chú: ${booking.note || 'Không có'}`
+      ].join('\n');
+    }
+
+    function renderHistory() {
+      const list = loadBookings();
+      if (list.length === 0) {
+        historyList.innerHTML = '<p class="subtitle">Chưa có lịch hẹn nào được lưu trên máy.</p>';
+        return;
+      }
+
+      historyList.innerHTML = list.map((item) => `
+        <div class="history-item">
+          <div class="history-top">
+            <div>
+              <strong>${escapeHTML(item.fullName)}</strong> — <span>${escapeHTML(item.phone)}</span>
+            </div>
+            <button type="button" class="btn-danger btn-sm" data-delete-id="${escapeHTML(item.id)}">Xóa</button>
+          </div>
+          <div class="history-meta">
+            ${escapeHTML(item.packageName)} × ${escapeHTML(item.quantity)} = <strong>${escapeHTML(formatVND(item.totalPrice))}</strong><br />
+            Lịch hẹn: ${escapeHTML(item.date)} (${escapeHTML(item.timeSlot)}) • Mã: ${escapeHTML(item.id)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function sendToGoogleSheet(payload) {
+      const url = getGasUrl();
+      if (!url) {
+        return { sent: false, message: 'Chưa cấu hình URL Google Apps Script.' };
+      }
+
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      return { sent: true, message: 'Đã gửi yêu cầu tới Google Sheet.' };
+    }
+
+    packageCards.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        packageSelect.value = `${btn.dataset.pkg}|${btn.dataset.price}`;
+        syncPackageUI();
+      });
+    });
+
+    packageSelect.addEventListener('change', syncPackageUI);
+
+    quantityInput.addEventListener('input', () => {
+      if (quantityInput.value !== '' && Number(quantityInput.value) < 1) {
+        quantityInput.value = '1';
+      }
+      updateTotal();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      packageSelect.value = 'Gói cơ bản|50000';
+      quantityInput.value = '1';
+      syncPackageUI();
+      formFeedback.innerHTML = '';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formFeedback.innerHTML = '';
+      copyFeedback.innerHTML = '';
+
+      const fullName = fullNameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const date = dateInput.value.trim();
+      const timeSlot = timeSlotSelect.value.trim();
+      const note = noteInput.value.trim();
+      const qty = getQuantity();
+      const pkg = getSelectedPackage();
+
+      if (!fullName) {
+        formFeedback.innerHTML = '<div class="alert alert-err">Vui lòng nhập họ và tên.</div>';
+        fullNameInput.focus();
+        return;
+      }
+
+      if (!phone || phone.replace(/\D/g, '').length < 8) {
+        formFeedback.innerHTML = '<div class="alert alert-err">Vui lòng nhập số điện thoại hợp lệ.</div>';
+        phoneInput.focus();
+        return;
+      }
+
+      if (!date) {
+        formFeedback.innerHTML = '<div class="alert alert-err">Vui lòng chọn ngày hẹn.</div>';
+        dateInput.focus();
+        return;
+      }
+
+      if (!timeSlot) {
+        formFeedback.innerHTML = '<div class="alert alert-err">Vui lòng chọn khung giờ.</div>';
+        timeSlotSelect.focus();
+        return;
+      }
+
+      if (!safetyCheck.checked) {
+        formFeedback.innerHTML = '<div class="alert alert-err">Vui lòng tích xác nhận lưu ý an toàn trước khi đặt lịch.</div>';
+        safetyCheck.focus();
+        return;
+      }
+
+      const booking = {
+        id: 'LH' + Date.now().toString().slice(-6),
+        createdAt: new Date().toISOString(),
+        fullName,
+        phone,
+        packageName: pkg.name,
+        unitPrice: pkg.price,
+        quantity: qty,
+        totalPrice: pkg.price * qty,
+        date,
+        timeSlot,
+        note
+      };
+
+      const currentList = loadBookings();
+      currentList.unshift(booking);
+      saveBookings(currentList);
+      renderHistory();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang lưu...';
+
+      let sheetMsg = 'Đã lưu trên máy.';
+      try {
+        const res = await sendToGoogleSheet(booking);
+        sheetMsg = res.message;
+        renderSlip(booking, sheetMsg);
+        formFeedback.innerHTML = `<div class="alert alert-ok">Đã lưu lịch hẹn thành công. ${escapeHTML(sheetMsg)}</div>`;
+      } catch (err) {
+        sheetMsg = 'Gửi Google Sheet gặp lỗi kết nối (đã lưu trên máy).';
+        renderSlip(booking, sheetMsg);
+        formFeedback.innerHTML = `<div class="alert alert-warn">${escapeHTML(sheetMsg)}</div>`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Xác nhận đặt lịch';
+      }
+    });
+
+    copySlipBtn.addEventListener('click', async () => {
+      if (!latestSlipText) return;
+      try {
+        await navigator.clipboard.writeText(latestSlipText);
+        copyFeedback.innerHTML = '<div class="alert alert-ok">Đã sao chép nội dung phiếu.</div>';
+      } catch (err) {
+        copyFeedback.innerHTML = '<div class="alert alert-warn">Không sao chép tự động được, bạn có thể bôi đen để sao chép.</div>';
+      }
+    });
+
+    printSlipBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    historyList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-id]');
+      if (!btn) return;
+      const targetId = btn.getAttribute('data-delete-id');
+      const nextList = loadBookings().filter((item) => item.id !== targetId);
+      saveBookings(nextList);
+      renderHistory();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if (!confirm('Xóa toàn bộ lịch hẹn đã lưu trên máy?')) return;
+      saveBookings([]);
+      renderHistory();
+    });
+
+    saveGasUrlBtn.addEventListener('click', () => {
+      const val = gasUrlInput.value.trim();
+      localStorage.setItem(STORAGE_GAS_URL_KEY, val);
+      gasUrlStatus.innerHTML = '<div class="alert alert-ok">Đã lưu URL Google Apps Script.</div>';
+    });
+
+    resetGasUrlBtn.addEventListener('click', () => {
+      localStorage.setItem(STORAGE_GAS_URL_KEY, DEFAULT_GAS_URL);
+      gasUrlInput.value = DEFAULT_GAS_URL;
+      gasUrlStatus.innerHTML = '<div class="alert alert-ok">Đã khôi phục URL mặc định.</div>';
+    });
+
+    if (!dateInput.value) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    loadGasUrlInput();
+    syncPackageUI();
+    renderHistory();
   </script>
 </body>
 </html>
